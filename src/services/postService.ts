@@ -3,17 +3,13 @@ import type { Message } from "discord.js";
 import { supabase } from "../database/supabase.js";
 import {extractLinks} from "./linkService.js"
 import { classifyRules } from "./ClassService.js";
-
 import {
     monitoredChannels,
     isDevelopment,
     type Category
 } from "../config/channels.js";
-
 import { extractMessage } from "./messageServices.js";
 import { uploadAttachment } from "./storageServices.js";
-import { linkSync } from "fs";
-import { platform } from "os";
 
 export async function saveMessage(message: Message) {
 

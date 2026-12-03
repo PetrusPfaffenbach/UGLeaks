@@ -1,6 +1,8 @@
 
 import type { Message } from "discord.js";
 import { supabase } from "../database/supabase.js";
+import {extractLinks} from "./linkService.js"
+import { classifyRules } from "./ClassService.js";
 
 import {
     monitoredChannels,
@@ -10,6 +12,8 @@ import {
 
 import { extractMessage } from "./messageServices.js";
 import { uploadAttachment } from "./storageServices.js";
+import { linkSync } from "fs";
+import { platform } from "os";
 
 export async function saveMessage(message: Message) {
 
@@ -22,6 +26,38 @@ export async function saveMessage(message: Message) {
 
     // Extrai os dados da mensagem
     const extracted = extractMessage(message);
+    const links = extractLinks(extracted);
+
+    const classification = classifyRules({
+        caption: message.content,
+        extracted,
+        links,
+        defaultCategory: channel.defaultCategory
+    });
+    console.log(
+        "[DEBUG CLASSIFICATION]",
+        classification
+    );
+    console.log(
+        "[DEBUG LINKS]",
+        links.map(link => ({
+            
+            domain: new URL(link.url).hostname,
+            platform: link.platform,
+            format: link.format
+        }))
+    );
+    //temp: serve para entender como o discord entrega a mensagem antes
+    // do bot decidir se deve salvá-la
+
+    console.log("[DEBUG MESSAGE]", {
+    messageId: message.id,
+    isForwarded: extracted.isForwarded,
+    originalMessageId: extracted.originalMessageId,
+    content: extracted.content,
+    attachments: extracted.attachments.length,
+    embeds: extracted.embeds.length
+    })
 
     const content = extracted.content.trim();
     const caption = message.content.trim();

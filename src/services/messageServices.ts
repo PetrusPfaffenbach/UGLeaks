@@ -1,5 +1,4 @@
-import { MessageSearchEmbedType, type Message } from "discord.js";
-import { snapshot } from "node:test";
+import type { Message } from "discord.js";
 
 export function extractMessage(message: Message) {
     

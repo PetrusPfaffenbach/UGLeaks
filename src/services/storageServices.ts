@@ -3,7 +3,7 @@ import { supabase } from "../database/supabase.js";
 import type { Attachment } from "discord.js";
 import type { Game } from "../config/channels.js";
 
-const BUCKET = "leaks-media";
+const BUCKET = "LeaksMedia";
 const MAX_SIZE = 5 * 1024 * 1024; //constante para definir as regras do serviço
 
 const allowedTypes = [
@@ -13,9 +13,19 @@ const allowedTypes = [
     "image/gif"
 ];
 /*
+Função recebe:
+Attachment -> Arquivo recebido
+Game -> o jogo qual pertence
+Messageid -> Identificação da publicação
+Promisse<String> -> Retorno assíncrono do caminho ou ausência
+
+//
+
 Função retorna:
-String
+String quando é armazenado [OK]
+null quando não é [ERROR]
 */
+
 export async function uploadAttachment(
     attachment: Attachment,
     game: Game,
@@ -71,3 +81,9 @@ export async function uploadAttachment(
 
     return data.path;
 }
+
+
+/*
+OBS: o Fetch() realiza uma requisição HTTP para obter a imagem
+já que o arrayBuffer() permite acessar os dados binários do arquivo
+*/

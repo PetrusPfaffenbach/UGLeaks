@@ -14,3 +14,13 @@ export const supabase = createClient(url,key, {
         autoRefreshToken: false
     }
 });
+
+const { data, error } = await supabase.storage.listBuckets();
+
+if (error) {
+    console.error("[BUCKET ERROR]", error.message);
+} else {
+    console.log("[BUCKETS]", data.map(bucket => bucket.name));
+}
+
+// basicamente mostra os buckets disponíveis diretamente no terminal
